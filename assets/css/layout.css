@@ -1,0 +1,59 @@
+/* assets/css/layout.css */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(255,255,255,.86);
+  backdrop-filter: blur(14px);
+  border-bottom:1px solid var(--border);
+}
+
+.topbar__wrap{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 0;
+}
+
+.brand{display:flex; align-items:center; gap:10px}
+.brand__logo{
+  width:44px;height:44px;border-radius:12px;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  display:grid;place-items:center;
+  color:#fff;font-weight:800;
+}
+.brand__name{font-weight:700;color:var(--primary);line-height:1.1}
+.brand__tag{font-size:.82rem;color:var(--muted)}
+
+.nav{display:flex;align-items:center;gap:10px}
+.nav__toggle{
+  display:inline-flex;
+  border:1px solid var(--border);
+  background:#fff;
+  padding:10px 12px;
+  border-radius:12px;
+}
+.nav__links{
+  position:fixed;
+  inset:68px 12px auto 12px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:16px;
+  box-shadow:var(--shadow-soft);
+  padding:12px;
+  display:none;
+}
+.nav__links.is-open{display:grid;gap:10px}
+.nav__links a{padding:10px 10px;border-radius:12px}
+.nav__links a:hover{background:var(--bg-soft)}
+
+.section{
+  padding:54px 0;
+  background:var(--bg);
+}
+.section--light{background:var(--bg-soft)}
+.section__head{display:grid;gap:10px;margin-bottom:18px}
+
+.grid{display:grid;gap:14px}
+.grid--2{grid-template-columns:1fr}

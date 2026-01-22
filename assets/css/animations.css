@@ -1,0 +1,62 @@
+/* assets/css/animations.css */
+
+/* Importante:
+   - Só esconda/anime quando JS estiver ativo (html.js).
+   - Em reduce motion, desabilita, mas permite "forçar" via html.force-motion.
+*/
+
+/* Estado inicial (com JS ligado) */
+html.js [data-animate]{
+  opacity: 0;
+  transform: translateY(14px);
+  will-change: opacity, transform;
+}
+
+/* Quando entra em view */
+html.js [data-animate].is-inview{
+  opacity: 1;
+  transform: none;
+}
+
+/* Keyframes por tipo */
+html.js [data-animate="fade-up"].is-inview{
+  animation: fadeUp 650ms ease both;
+}
+
+html.js [data-animate="fade"].is-inview{
+  animation: fade 550ms ease both;
+}
+
+html.js [data-animate="zoom"].is-inview{
+  animation: zoomIn 650ms ease both;
+}
+
+/* fallback: se tiver data-animate com valor diferente, ainda anima via fadeUp */
+html.js [data-animate].is-inview{
+  animation: fadeUp 650ms ease both;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fade{
+  from{opacity:0}
+  to{opacity:1}
+}
+@keyframes zoomIn{
+  from{opacity:0;transform:scale(.98)}
+  to{opacity:1;transform:scale(1)}
+}
+
+/* Acessibilidade: reduz movimento
+   (exceto quando você estiver testando e colocar html.force-motion no JS)
+*/
+@media (prefers-reduced-motion: reduce){
+  html:not(.force-motion).js [data-animate],
+  html:not(.force-motion).js [data-animate].is-inview{
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

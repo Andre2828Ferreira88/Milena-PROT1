@@ -1,0 +1,25 @@
+/* assets/css/global.css */
+body{
+  font-family:var(--font-text);
+  color:var(--text);
+  background:var(--bg);
+}
+
+.container{
+  width:100%;
+  max-width:var(--container);
+  margin:0 auto;
+  padding:0 18px;
+}
+
+h1,h2,h3{
+  font-family:var(--font-title);
+  letter-spacing:-0.02em;
+}
+
+h1{font-size:2rem; line-height:1.08}
+h2{font-size:1.65rem; line-height:1.12}
+h3{font-size:1.18rem; line-height:1.2}
+
+p{color:var(--muted)}
+.center{display:flex;justify-content:center;align-items:center;margin-top:18px}
